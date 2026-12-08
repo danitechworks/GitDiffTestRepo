@@ -10,6 +10,6 @@ public class User
 
     public string GetDisplayName()
     {
-        return FirstName + " " + LastName;
+        return $"{FirstName} {LastName}".Trim();
     }
 }
