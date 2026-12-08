@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using GitDiffTestRepo.Models;
 
 namespace GitDiffTestRepo.Services;
@@ -21,7 +22,8 @@ public class UserService
 
     public User? GetByEmail(string email)
     {
-        return _users.FirstOrDefault(u => u.Email == email);
+        return _users.FirstOrDefault(u =>
+            string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Add(User user)
@@ -76,6 +78,8 @@ public class UserService
 
     public IEnumerable<string> GetDisplayNames()
     {
-        return _users.Select(u => u.GetDisplayName());
+        return _users
+            .Select(u => u.GetDisplayName())
+            .OrderBy(name => name);
     }
 }
